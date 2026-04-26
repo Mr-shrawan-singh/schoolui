@@ -5,7 +5,7 @@ export const studentSchema = z.object({
   email: z.string().email().optional(),
   phone: z.string().min(10),
   address: z.string().min(1),
-  aadhar: z.string().length(12),
+  aadhar: z.string().min(11)
 });
 
 export type StudentFormData = z.infer<typeof studentSchema>;

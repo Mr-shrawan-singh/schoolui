@@ -1,7 +1,7 @@
-import { Outlet, Link, useNavigate } from "react-router-dom";
+import { Outlet, Link, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { removeToken } from "../utils/auth";
-import { FiMenu } from "react-icons/fi";
+import { FiMenu, FiHome, FiUsers, FiUser, FiBook, FiLayers } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
 
 type User = {
@@ -11,7 +11,10 @@ type User = {
 
 const AdminLayout = () => {
   const navigate = useNavigate();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
+
+  const [sidebarOpen, setSidebarOpen] = useState(false); // mobile
+  const [collapsed, setCollapsed] = useState(false); // desktop
 
   const user: User =
     JSON.parse(localStorage.getItem("user") || "null") || {
@@ -22,6 +25,23 @@ const AdminLayout = () => {
   const handleLogout = () => {
     removeToken();
     navigate("/login");
+  };
+
+  const MenuItem = ({ to, icon, label }: any) => {
+    const active = location.pathname === to;
+
+    return (
+      <Link
+        to={to}
+        title={collapsed ? label : ""}
+        className={`flex items-center gap-3 p-2 rounded transition
+        ${active ? "bg-slate-700" : "hover:bg-slate-700"}`}
+        onClick={() => setSidebarOpen(false)}
+      >
+        <span className="text-lg">{icon}</span>
+        {!collapsed && <span>{label}</span>}
+      </Link>
+    );
   };
 
   return (
@@ -36,75 +56,79 @@ const AdminLayout = () => {
 
       {/* Sidebar */}
       <aside
-        className={`fixed md:static z-50 top-0 left-0 h-full w-64 bg-slate-800 text-white p-5 transform transition-transform duration-300 ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0`}
+        className={`
+          fixed md:static top-0 left-0 h-full bg-slate-800 text-white z-50
+          transition-all duration-300
+          ${collapsed ? "md:w-20" : "md:w-64"}
+          w-64
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          md:translate-x-0
+        `}
       >
-        {/* Close button (mobile) */}
-        <div className="flex justify-between items-center mb-6 md:hidden">
-          <h2 className="text-xl font-bold">Menu</h2>
-          <button onClick={() => setSidebarOpen(false)}>
-            <IoClose size={22} />
-          </button>
+        <div className="p-4">
+          {/* Header */}
+          <div className="flex justify-between items-center mb-6">
+            {!collapsed && <h2 className="text-xl font-bold">Menu</h2>}
+
+            {/* Desktop toggle */}
+            <button
+              onClick={() => setCollapsed(!collapsed)}
+              className="hidden md:block"
+            >
+              <FiMenu size={20} />
+            </button>
+
+            {/* Mobile close */}
+            <button
+              onClick={() => setSidebarOpen(false)}
+              className="md:hidden"
+            >
+              <IoClose size={22} />
+            </button>
+          </div>
+
+          {/* Menu */}
+          <nav className="flex flex-col gap-2">
+
+            {/* Dashboard */}
+            <MenuItem to="/" icon={<FiHome />} label="Dashboard" />
+
+            {/* Student */}
+            {!collapsed && (
+              <p className="text-xs text-gray-400 mt-3">STUDENT</p>
+            )}
+            <MenuItem to="/student" icon={<FiUsers />} label="Student" />
+            <MenuItem to="/student/academic" icon={<FiBook />} label="Academic" />
+            <MenuItem to="/feeStudent" icon={<FiLayers />} label="Fees" />
+
+            {/* Teacher */}
+            {!collapsed && (
+              <p className="text-xs text-gray-400 mt-3">TEACHER</p>
+            )}
+            <MenuItem to="/teacher" icon={<FiUser />} label="Teacher" />
+            <MenuItem
+              to="/teacherAssignment"
+              icon={<FiLayers />}
+              label="Assignment"
+            />
+
+            {/* Master */}
+            {!collapsed && (
+              <p className="text-xs text-gray-400 mt-3">MASTER</p>
+            )}
+            <MenuItem to="/class" icon={<FiLayers />} label="Class" />
+            <MenuItem to="/subject" icon={<FiBook />} label="Subject" />
+            <MenuItem to="/feeType" icon={<FiLayers />} label="Fee Type" />
+          </nav>
         </div>
-
-        {/* Desktop title */}
-        <h2 className="text-xl font-bold mb-6 hidden md:block">
-          Menu
-        </h2>
-
-        <nav className="flex flex-col gap-4">
-          <Link to="/" onClick={() => setSidebarOpen(false)}>
-            Dashboard
-          </Link>
-          <Link to="/user" onClick={() => setSidebarOpen(false)}>
-            User
-          </Link>
-          <Link to="/school" onClick={() => setSidebarOpen(false)}>
-            School
-          </Link>
-
-           
-          <Link to="/subject" onClick={() => setSidebarOpen(false)}>
-            Subject
-          </Link>
-            <Link to="/class" onClick={() => setSidebarOpen(false)}>
-            Class
-          </Link>
-            <Link to="/teacher" onClick={() => setSidebarOpen(false)}>
-            Teacher
-          </Link>
-            <Link to="/teacherAssignment" onClick={() => setSidebarOpen(false)}>
-            Teacher Assignment
-          </Link>
-
-          <Link to="/assignments/report" onClick={() => setSidebarOpen(false)}>
-            Assignment Report
-          </Link>
-
-          <Link to="/student" onClick={() => setSidebarOpen(false)}>
-            Student
-          </Link>
-
-          <Link to="/student/academic" onClick={() => setSidebarOpen(false)}>
-            Student Academic
-          </Link> 
-          <Link
-            to="/create-employee"
-            onClick={() => setSidebarOpen(false)}
-          >
-            Create Employee
-          </Link>
-        </nav>
       </aside>
 
       {/* Main Section */}
       <div className="flex flex-col flex-1">
         {/* Topbar */}
         <header className="h-16 bg-white shadow flex items-center justify-between px-4 md:px-6">
-          {/* Left */}
           <div className="flex items-center gap-3">
-            {/* Hamburger (mobile only) */}
+            {/* Mobile Hamburger */}
             <button
               className="md:hidden"
               onClick={() => setSidebarOpen(true)}
@@ -115,7 +139,6 @@ const AdminLayout = () => {
             <div className="text-lg font-bold">MyCompany</div>
           </div>
 
-          {/* Right */}
           <div className="flex items-center gap-3 md:gap-4">
             <img
               src={user.image}
@@ -125,7 +148,7 @@ const AdminLayout = () => {
 
             <button
               onClick={handleLogout}
-              className="bg-red-500 text-white px-2 py-1 md:px-3 md:py-1 rounded text-sm md:text-base"
+              className="bg-red-500 text-white px-3 py-1 rounded"
             >
               Logout
             </button>

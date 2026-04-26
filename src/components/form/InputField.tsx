@@ -31,6 +31,17 @@ const InputField = <T extends FieldValues>({
               placeholder={placeholder}
               type={type}
               disabled={disabled}
+              onChange={(e) => {
+                const value = e.target.value;
+
+                field.onChange(
+                  type === "number"
+                    ? value === ""
+                      ? "" // allow empty
+                      : Number(value) // ✅ convert to number
+                    : value
+                );
+              }}
 
               className="w-full border p-2 rounded"
             />

@@ -16,6 +16,10 @@ import AssignmentReport from "./pages/teacherAssignment/AssignmentReport";
 import AssignmentCreate from "./pages/teacherAssignment/AssignmentCreate";
 import StudentList from "./pages/student/StudentList";
 import StudentAcademicList from "./pages/studentAcademic/StudentAcademicList";
+import FeeTypeList from "./pages/feetype/FeeTypeList";
+import FeeStructureList from "./pages/feeStructure/FeeStructureList";
+import FeeStructureDetailList from "./pages/feeStructureDetails/FeeStructureDetailList";
+import FeeManagementList from "./pages/studentFeeManagement/FeeManagementList";
 
 const AppRoutes = () => {
   return (
@@ -46,9 +50,14 @@ const AppRoutes = () => {
         <Route path="/teacher" element={<TeacherList />} />
         <Route path="/teacherAssignment" element={<AssignmentCreate />} />
         <Route path="/assignments/report" element={<AssignmentReport />} />
-        <Route path="/student" element={<StudentList />} />
+              <Route path="/student" element={<StudentList />} />
         <Route path="/student/academic" element={<StudentAcademicList />} />
+         <Route path="/feeType" element={<FeeTypeList />} />
+                  <Route path="/feeStructure" element={<FeeStructureList />} />
 
+                  <Route path="/feeStructureDetails" element={<FeeStructureDetailList />} />
+
+                  <Route path="/feeStudent" element={<FeeManagementList />} />
 
         {/* Subject */}
         <Route path="subject">

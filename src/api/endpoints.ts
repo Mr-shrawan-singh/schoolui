@@ -7,4 +7,9 @@ export const API = {
   TEACHER_ASSIGNMENTS: "/teacher_assignments",
   STUDENTS: "/students",
   STUDENT_ACADEMIC: "/student_academic",
+  FEE_TYPES: "/fee_types",
+  FEE_STRUCTURES: "/fee_structures",
+  FEE_STRUCTURE_DETAILS: "/fee_structures_details",
+  FEE_MANAGEMENT: "/fee_management",
+  FEE_PAYMENT: "/payment",
 };

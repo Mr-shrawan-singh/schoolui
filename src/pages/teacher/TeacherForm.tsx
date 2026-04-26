@@ -89,7 +89,7 @@ const TeacherForm = ({ mode, teacherData, onSuccess }: Props) => {
         <InputField name="email" control={control} label="Email" />
         <InputField name="phone" control={control} label="Phone" />
         <InputField name="qualification" control={control} label="Qualification" />
-        <InputField name="experience" control={control} label="Experience" type="number" />
+        <InputField name="experience" control={control} label="Experience"  />
 
         {!isView && (
           <button className="bg-blue-600 text-white w-full p-2 rounded">
